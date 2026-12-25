@@ -2,25 +2,11 @@
 
 /**
  * @file
- * Contains http_referer_token.module.
+ * Token hooks for the HTTP Referer Token module.
  */
 
 use Drupal\Component\Utility\UrlHelper;
 use Drupal\Core\Render\BubbleableMetadata;
-use Drupal\Core\Routing\RouteMatchInterface;
-
-/**
- * Implements hook_help().
- */
-function http_referer_token_help($route_name, RouteMatchInterface $route_match) {
-  if ($route_name == 'help.page.http_referer_token') {
-    // Main module help for the http_referer_token module.
-    $output = '';
-    $output .= '<h3>' . t('About') . '</h3>';
-    $output .= '<p>' . t('provides tokens with HTTP Referer string and parsed elements') . '</p>';
-    return $output;
-  }
-}
 
 /**
  * Implements hook_token_info().
