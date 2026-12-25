@@ -90,7 +90,11 @@ class HttpRefererTokenTest extends KernelTestBase {
       'query, zero' => ['[http_referer:query:size]', $external, '[http_referer:query:size]'],
       'query, none in referer' => ['[http_referer:query:color]', 'https://example.com/a', '[http_referer:query:color]'],
       'query, other key in referer' => ['[http_referer:query:shape]', $external, '[http_referer:query:shape]'],
-      'query, array value' => ['[http_referer:query:color]', 'https://example.com/a?color[]=red', '[http_referer:query:color]'],
+      'query, array value' => [
+        '[http_referer:query:color]',
+        'https://example.com/a?color[]=red',
+        '[http_referer:query:color]',
+      ],
       'fragment, present' => ['[http_referer:fragment]', 'https://example.com/a#top', 'top'],
       'fragment, none in referer' => ['[http_referer:fragment]', $external, '[http_referer:fragment]'],
       'raw, no referer' => ['[http_referer:raw]', NULL, '[http_referer:raw]'],
