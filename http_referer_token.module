@@ -91,7 +91,7 @@ function http_referer_token_tokens($type, array $tokens, array $data, array $opt
 
           case 'fragment':
             $fragmentstring = $parsed_ref['fragment'];
-            if (fragmentstring && $fragmentstring !='') {
+            if ($fragmentstring && $fragmentstring !='') {
               $replacements[$original] = $fragmentstring;
             }
             break;
@@ -101,8 +101,9 @@ function http_referer_token_tokens($type, array $tokens, array $data, array $opt
       // you have to know them up front to get them, naturally.
       if ($query_tokens = \Drupal::token()->findWithPrefix($tokens, 'query')) {
         foreach ($query_tokens as $name => $original) {
-          if ($parsed_ref['query'] && $parsed_ref['query'][$name]) {
-            $value = $parsed_ref['query'][$name];
+          $value = $parsed_ref['query'][$name] ?? NULL;
+          // Skip array values such as ?key[]=1, which have no string form.
+          if ($value && is_string($value)) {
             $replacements[$original] = $value;
           }
         }
