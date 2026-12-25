@@ -1,10 +1,8 @@
----
-core: 8.x
-core_version_requirement: '^8 || ^9 || ^10'
+name: 'HTTP Referer Token'
+type: module
+description: 'Provides tokens for the HTTP Referer string and its parsed elements.'
+package: token
+version: v3.0.0
+core_version_requirement: ^11.5
 dependencies:
   - token:token
-description: 'provides token with HTTP Referer string and parsed elements'
-name: 'HTTP Referer Token'
-package: token
-type: module
-version: v1.4.5
