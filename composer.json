@@ -1,6 +1,11 @@
 {
   "name": "slattery/http_referer_token",
-  "description": "provides token with HTTP Referer string for the [current-page] token",
+  "description": "Provides tokens for the HTTP Referer string and its parsed elements.",
   "type": "drupal-custom-module",
-  "license": "GPL-2.0-or-later"
+  "license": "GPL-2.0-or-later",
+  "require": {
+    "php": ">=8.3",
+    "drupal/core": "^11.5",
+    "drupal/token": "^1"
+  }
 }

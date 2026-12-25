@@ -1,0 +1,28 @@
+---
+label: 'Using HTTP Referer tokens'
+top_level: true
+---
+<h2>{% trans %}Goal{% endtrans %}</h2>
+<p>{% trans %}Use the address of the page a visitor came from, or part of it, in any text that supports tokens.{% endtrans %}</p>
+<h2>{% trans %}What tokens are available?{% endtrans %}</h2>
+<p>{% trans %}The examples use the referer <em>https://example.com/news?color=red#top</em>.{% endtrans %}</p>
+<dl>
+  <dt><code>[http_referer:raw]</code></dt>
+  <dd>{% trans %}The whole referer: <em>https://example.com/news?color=red#top</em>.{% endtrans %}</dd>
+  <dt><code>[http_referer:path]</code></dt>
+  <dd>{% trans %}The referer without its query string and fragment: <em>https://example.com/news</em>. The scheme and host are included when the referer has them.{% endtrans %}</dd>
+  <dt><code>[http_referer:query:KEY]</code></dt>
+  <dd>{% trans %}The value of one query string key. Replace <em>KEY</em> with its name: <em>[http_referer:query:color]</em> gives <em>red</em>.{% endtrans %}</dd>
+  <dt><code>[http_referer:fragment]</code></dt>
+  <dd>{% trans %}The part after the #: <em>top</em>. Browsers leave the fragment out of the referer, so this is rarely available.{% endtrans %}</dd>
+  <dt><code>[http_referer:ext]</code></dt>
+  <dd>{% trans %}<em>1</em> when the referer is a full address with a scheme and host. Browsers normally send full addresses, so this is also <em>1</em> for pages on your own site.{% endtrans %}</dd>
+</dl>
+<h2>{% trans %}What if a token has no value?{% endtrans %}</h2>
+<p>{% trans %}The token stays in the text unless the feature using it removes empty tokens. This happens when the visitor typed the address, when their browser hides the referer, and when the requested part is missing, empty or 0.{% endtrans %}</p>
+<h2>{% trans %}Things to watch for{% endtrans %}</h2>
+<ul>
+  <li>{% trans %}The referer comes from the visitor's browser and can be faked. Do not use it to control access.{% endtrans %}</li>
+  <li>{% trans %}Many sites send only their scheme and host, without the path or query string.{% endtrans %}</li>
+  <li>{% trans %}The tokens do not tell Drupal's cache that they vary by referer. Text that is cached can show a value from an earlier visitor's request.{% endtrans %}</li>
+</ul>
